@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+    {%block content %}
+    {% import "_macros.html" as macros %}
+    <form action="/alumnos" method="post">
+        {{macros.datos("nombre","Ingresa nombre")}}
+        {{macros.datos("apaterno","Ingresa apellido paterno")}}
+        {{macros.datos("edad","Edad","number")}}
+        {{macros.datos("correo","Ingresa nombre","email")}}
+        {{macros.datos("contraseña","Contraseña","password")}}
+        <button class="btn btn-primary" value="Calcular">Calcular</button>
+    </form>
+{%endblock%}
