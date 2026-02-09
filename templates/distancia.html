@@ -1,0 +1,39 @@
+{% extends "layout_distancia.html" %}
+{% import "_macros.html" as macros %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="card-title mb-3">Distancia entre 2 puntos</h3>
+
+    <form action="/" method="post">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Punto 1</h5>
+          {{ macros.distancias("x1", "X1") }}
+          {{ macros.distancias("y1", "Y1") }}
+        </div>
+
+        <div class="col-md-6">
+          <h5>Punto 2</h5>
+          {{ macros.distancias("x2", "X2") }}
+          {{ macros.distancias("y2", "Y2") }}
+        </div>
+      </div>
+
+      <div class="col-md-6 mx-auto">
+        <button class="btn btn-primary w-100 mt-2" type="submit">Calcular</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <h5 class="mb-1">Resultado</h5>
+    {% if resultado is none %}
+      <p class="text-muted mb-0">Ingrese valores para calcular</p>
+      {% else %}
+      <p class="mb-0"><b>Distancia:</b> {{ resultado }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
