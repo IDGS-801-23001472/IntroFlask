@@ -14,3 +14,38 @@
     {%endfor%}
     {% endif %}
 {%endmacro%}
+
+{% macro nombre(name, label, placeholder="") %}
+<div class="mb-3">
+  <label for="{{ name }}" class="form-label">{{ label }}</label>
+  <input type="text" class="form-control" id="{{ name }}" name="{{ name }}" placeholder="{{ placeholder }}" required>
+</div>
+{% endmacro %}
+
+{% macro cantidades(name, label, placeholder="") %}
+<div class="mb-3">
+  <label for="{{ name }}" class="form-label">{{ label }}</label>
+  <input type="number" class="form-control" id="{{ name }}" name="{{ name }}" placeholder="{{ placeholder }}" min="1" step="1" required>
+</div>
+{% endmacro %}
+
+{% macro tarjeta(name, label) %}
+<div class="mb-3">
+  <label class="form-label d-block">{{ label }}</label>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="radio" name="{{ name }}" id="{{ name }}_si" value="si" required>
+    <label class="form-check-label" for="{{ name }}_si">Sí</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="radio" name="{{ name }}" id="{{ name }}_no" value="no" checked>
+    <label class="form-check-label" for="{{ name }}_no">No</label>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro distancias(name,label,placeholder,type='number') %}
+<div class="mb-3">
+            <label for="{{name}}" class="form-label">{{label}}</label>
+            <input type="{{type}}" class="form-control" id="{{name}}" name="{{name}}" placeholder="{{placeholder}}" required>
+</div>
+{%endmacro%}

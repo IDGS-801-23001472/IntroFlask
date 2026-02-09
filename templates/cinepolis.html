@@ -1,0 +1,42 @@
+{% extends "layout_cinepolis.html" %}
+{% import "_macros.html" as macros %}
+
+{% block title %}Cinépolis{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="card-title mb-3">Entradas</h3>
+
+    <form action="/" method="post">
+      {{ macros.nombre("nombre", "Nombre") }}
+      {{ macros.cantidades("compradores", "Cantidad Compradores") }}
+      {{ macros.cantidades("boletos", "Cantidad de Boletos ($12000 c/u)") }}
+      <label class="form-label d-block mt-3 mb-2">
+        Descuentos disponibles:
+        <ul class="mb-0">
+            <li>0 a 2 boletos: sin descuento</li>
+            <li>3 a 5 boletos: 10% de descuento</li>
+            <li>Más de 5 boletos: 15% de descuento</li>
+        </ul>
+      </label>
+      {{ macros.tarjeta("tarjeta", "¿Tarjeta CINECO? (10% adicional a los descuentos ya obtenidos)") }}
+      <button class="btn btn-primary w-100" type="submit">Comprar</button>
+    </form>
+
+    <hr>
+
+    <h4 class="mb-2">Salidas</h4>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if total is not none %}
+      <div class="alert alert-success mb-0">
+        <b>Valor a Pagar:</b> ${{ "{:,.2f}".format(total) }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

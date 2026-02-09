@@ -91,6 +91,55 @@ def operas():
         <input type="text" id="name" name="name" required>
         </form>
 '''
+@app.route("/distancia", methods=["GET","POST"])
+def distancia():
+    x1 = 0
+    y1 = 0
+    x2 = 0
+    y2 = 0
+    resultado = 0
+    if request.method == "POST":
+         x1 = float(request.form.get("x1"))
+         y1 = float(request.form.get("y1")) 
+         x2 = float(request.form.get("x2")) 
+         y2 = float(request.form.get("y2")) 
+         resultado = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+    return render_template("distancia.html", resultado=resultado)
+
+@app.route("/cinepolis", methods=["GET", "POST"])
+def cinepolis():
+    total = None
+    error = None
+    precio_boleto = 12000
+    max_boletos = 7
+
+    if request.method == "POST":
+        nombre = (request.form.get("nombre") or "").strip()
+        try:
+            compradores = int(request.form.get("compradores", "0"))
+            boletos = int(request.form.get("boletos", "0"))
+        except ValueError:
+            compradores = 0
+            boletos = 0
+
+        tarjeta = request.form.get("tarjeta", "no")
+
+        if boletos > compradores * max_boletos:
+            error = f"No puedes comprar más de {max_boletos} boletos por persona."
+        else:
+            total = boletos * precio_boleto
+
+            if boletos > 5:
+                total *= 0.85
+            elif 3 <= boletos <= 5:
+                total *= 0.90
+
+            if tarjeta == "si":
+                total *= 0.90
+
+            total = round(total, 2)
+
+    return render_template("cinepolis.html", total=total, error=error)
 
 if __name__ == "__main__":
     csrf.init_app(app)
