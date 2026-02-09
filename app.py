@@ -142,5 +142,4 @@ def cinepolis():
     return render_template("cinepolis.html", total=total, error=error)
 
 if __name__ == "__main__":
-    csrf.init_app(app)
     app.run(debug=True)
