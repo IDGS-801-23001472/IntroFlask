@@ -114,7 +114,7 @@ def cinepolis():
     max_boletos = 7
 
     if request.method == "POST":
-        nombre = (request.form.get("nombre") or "").strip()
+        nombre = request.form.get("nombre")
         try:
             compradores = int(request.form.get("compradores", "0"))
             boletos = int(request.form.get("boletos", "0"))
@@ -142,4 +142,5 @@ def cinepolis():
     return render_template("cinepolis.html", total=total, error=error)
 
 if __name__ == "__main__":
+    #csrf.init_app(app)
     app.run(debug=True)
